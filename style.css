@@ -1,0 +1,163 @@
+body {
+  background: #f5e6e8;
+  font-family: 'Patrick Hand', cursive;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.scene {
+  perspective: 1500px;
+}
+
+.book {
+  width: 700px;
+  height: 450px;      /* existing */
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;      /* 🔥 add this */
+}
+
+.cover, .page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transition: transform 1s;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* COVER */
+.cover {
+  background: #fff0f3;
+  z-index: 20; /* 🔥 high value to stay on top initially */
+  text-align: center;
+  cursor: pointer;
+}
+
+
+.cover img {
+  width: 100%;
+  height: 75%;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.cover h1 {
+  margin: 5px;
+  color: #e63946;
+}
+
+.cover p {
+  color: #555;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;       /* ensure full height */
+  display: flex;      /* 🔥 add this */
+}
+
+.left, .right {
+  width: 50%;
+  padding: 25px;
+}
+
+.left {
+  background: #fff7f7;
+  border-right: 2px dashed #e6b7c1;
+}
+
+.right {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* vertical center */
+  align-items: center;      /* horizontal center */
+  height: 100%;             /* full height of page */
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+
+.caption {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* FLIPPED STATES */
+.book.open .cover {
+  transform: rotateY(-180deg);
+}
+
+.page.flipped {
+  transform: rotateY(-180deg);
+  z-index: 0;  /* flipped page peeche chala jaye */
+}
+
+
+button {
+  margin-top: 25px;
+  padding: 10px 25px;
+  font-size: 18px;
+  background: #e63946;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+ .right img {
+  width: 100%;
+  height: auto;             /* height auto to maintain aspect ratio */
+  max-height: 100%;         /* fit inside rectangle */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 10; /* page1 sabse upar initially */
+}
+
+/* Agar tumhare pages multiple hain to nth-child se z-index adjust karo */
+.page:nth-child(2) { z-index: 9; }  /* page2 below page1 */
+.page:nth-child(3) { z-index: 8; }  /* page3 below page2 etc */
+
+
+.right-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+ 
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 10; /* page1 sabse upar initially */
+}
+
+/* Agar tumhare pages multiple hain to nth-child se z-index adjust karo */
+.page:nth-child(2) { z-index: 9; }  /* page2 below page1 */
+.page:nth-child(3) { z-index: 8; }  /* page3 below page2 etc */
+
+
+.page.flipped {
+  transform: rotateY(-180deg);
+  z-index: 1; /* flipped page peeche chale jaye */
+}
+
+
+
